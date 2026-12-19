@@ -49,6 +49,17 @@ fi
 
 export IGNORE_ENELX ENELX_IP UPDATE_UDPC
 
+# Container always exposes 8047/udp (config.yaml); keep JuicePassProxy bound to
+# 8047 inside the container even when older JuiceBoxes report on UDP 8042.
+export LOCAL_PORT="8047"
+
+host_udp_port="$(bashio::app.port '8047/udp')"
+if [[ -z "${host_udp_port}" ]]; then
+    bashio::log.warning "Host UDP port mapping for 8047/udp is disabled in Home Assistant's Network configuration; JuicePassProxy will not receive JuiceBox traffic."
+elif bashio::config.true 'update_udpc' && [[ "${host_udp_port}" != "8047" ]]; then
+    bashio::log.warning "update_udpc is enabled while the host UDP port is mapped to ${host_udp_port}; JuicePassProxy updates the JuiceBox to send to port 8047, so keep the Network host port set to 8047 when using update_udpc."
+fi
+
 if bashio::config.has_value 'juicebox_host'; then
     JUICEBOX_HOST="$(bashio::config 'juicebox_host')"
     export JUICEBOX_HOST
