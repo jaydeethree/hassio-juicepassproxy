@@ -28,6 +28,8 @@ If you are using DNS spoofing or NAT to redirect traffic then the following conf
 
 If you use Home Assistant's built-in MQTT broker app (such as Mosquitto), MQTT connection settings are discovered automatically. If you use an external MQTT broker, enable "Show unused optional configuration options" and configure the MQTT options manually.
 
+Older JuiceBox firmware (protocol v07) may send traffic on UDP port `8042` instead of `8047` (for example, `jbv1.emotorwerks.com:8042`). If you are using DNS spoofing with one of these units, change the host port in this app's **Network** configuration from `8047` to `8042` (or forward UDP `8042` to Home Assistant port `8047` if using NAT).
+
 # Setting up NAT redirection
 
 Instructions for setting up NAT redirection for different router platforms are below. Feel free to send PRs to add instructions for your router platform.
