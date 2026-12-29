@@ -1,3 +1,7 @@
+## 0.5.1.19
+- Bump base images to [2026.12.0](https://github.com/home-assistant/docker-base/releases/tag/2026.12.0)
+- Rebase the images from Alpine 3.22 to Alpine 3.24
+
 ## 0.5.1.18
 - Added support for JuiceBoxes with firmware that doesn't use port 8047
 
